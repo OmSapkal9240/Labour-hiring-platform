@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-[#0b0f19] via-[#0e1324] to-[#131a2f] text-gray-200;
+  }
+}
