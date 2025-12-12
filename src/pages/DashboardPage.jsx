@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../../supabaseClient';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
+import JobCard from '../components/common/JobCard';
 
 const DashboardPage = () => {
   const { user } = useAuth();
@@ -99,12 +100,5 @@ const LabourDashboard = ({ jobs }) => (
   </div>
 );
 
-const JobCard = ({ job }) => (
-  <div className="bg-gray-800 p-6 rounded-lg">
-    <h3 className="text-xl font-bold">{job.title}</h3>
-    <p className="text-gray-400">{job.location}</p>
-    <p className="text-green-400 mt-2">₹{job.wage}/day</p>
-  </div>
-);
 
 export default DashboardPage;

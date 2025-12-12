@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { supabase } from '../../supabaseClient';
 import { motion } from 'framer-motion';
 import { formatDistanceToNow } from 'date-fns';
+import JobCard from '../components/common/JobCard';
 
 const FindJobPage = () => {
   const [jobs, setJobs] = useState([]);
@@ -96,25 +97,5 @@ const FindJobPage = () => {
   );
 };
 
-const JobCard = ({ job }) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.4 }}
-    className="bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-green-500/20 transition-shadow duration-300 flex flex-col"
-  >
-    <h3 className="text-2xl font-bold text-green-400 mb-2">{job.title}</h3>
-    <p className="text-gray-400 mb-4 flex-grow">{job.description}</p>
-    <div className="text-sm text-gray-500 mb-4">
-      <p><strong>Location:</strong> {job.location}</p>
-      <p><strong>Posted by:</strong> {job.users?.name ?? 'N/A'}</p>
-      <p><strong>Posted:</strong> {formatDistanceToNow(new Date(job.created_at), { addSuffix: true })}</p>
-    </div>
-    <p className="text-xl font-bold text-white mb-4">₹{job.wage}/day</p>
-    <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-transform transform hover:scale-105">
-      Apply Now
-    </button>
-  </motion.div>
-);
 
 export default FindJobPage;

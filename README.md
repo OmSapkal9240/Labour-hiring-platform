@@ -30,7 +30,11 @@ This is a modern, responsive web application built with React, Tailwind CSS, and
 
 2. **Get API Keys**: In your Supabase project, go to **Settings** > **API** and find your Project URL and `anon` public key.
 
-3. **Add Keys to Project**: Open the file `src/supabaseClient.js` and replace the placeholder values with your actual Supabase URL and anon key.
+3. **Create Environment File**: In the root of the project, create a file named `.env` and add your Supabase keys:
+   ```
+   VITE_SUPABASE_URL=YOUR_SUPABASE_URL
+   VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+   ```
 
 4. **Set Up Database Schema**: 
    - In your Supabase project, go to the **SQL Editor**.
@@ -52,3 +56,13 @@ This is a modern, responsive web application built with React, Tailwind CSS, and
   ```sh
   npm run build
   ```
+
+## Deployment
+
+When deploying to a hosting provider like Netlify or Vercel, you will need to add the Supabase environment variables to your site's settings:
+
+1. Go to your project's settings on your hosting provider.
+2. Find the section for **Environment Variables**.
+3. Add the following two variables:
+   - `VITE_SUPABASE_URL`: Your Supabase project URL.
+   - `VITE_SUPABASE_ANON_KEY`: Your Supabase `anon` public key.

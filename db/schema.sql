@@ -4,14 +4,14 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- Create the users table
 CREATE TABLE public.users (
   id uuid NOT NULL DEFAULT uuid_generate_v4(),
-  email text NULL,
-  role text NULL,
+  email text UNIQUE NOT NULL,
   name text NULL,
-  location text NULL,
+  role text NULL,
   contact text NULL,
+  location text NULL,
   created_at timestamptz NULL DEFAULT now(),
   CONSTRAINT users_pkey PRIMARY KEY (id),
-  CONSTRAINT users_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id)
+  CONSTRAINT users_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE
 );
 
 -- Create the jobs table

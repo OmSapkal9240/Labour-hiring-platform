@@ -2,10 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const Button = ({ children, onClick, className, variant = 'primary' }) => {
-  const baseStyle = 'px-6 py-2 font-semibold rounded-full shadow-md transition-all duration-300';
+  const baseStyle = 'px-6 py-2 font-semibold rounded-full shadow-lg border border-white/20 transition-all duration-300 backdrop-blur-lg';
   const variants = {
-    primary: 'bg-green-400 text-gray-900 hover:bg-green-500',
-    secondary: 'bg-blue-400 text-gray-900 hover:bg-blue-500',
+    primary: 'bg-white/10 text-white hover:bg-white/20',
+    secondary: 'bg-white/10 text-white hover:bg-white/20',
   };
 
   return (

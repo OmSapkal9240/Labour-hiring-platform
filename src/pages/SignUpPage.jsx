@@ -30,7 +30,7 @@ const SignUpPage = () => {
     if (user) {
       const { error: profileError } = await supabase
         .from('users')
-        .insert([{ id: user.id, name, email, role }]);
+        .insert([{ id: user.id, name, email, role, created_at: new Date() }]);
 
       if (profileError) {
         setError(profileError.message);

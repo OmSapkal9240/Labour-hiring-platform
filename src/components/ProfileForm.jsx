@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { supabase } from '../lib/supabaseClient';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageProvider';
+import Card from './ui/Card';
+import Button from './ui/Button';
 
 const ProfileForm = ({ user, onProfileComplete }) => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [role, setRole] = useState('');
   const [formData, setFormData] = useState({});
   const [loading, setLoading] = useState(false);
@@ -60,25 +63,26 @@ const ProfileForm = ({ user, onProfileComplete }) => {
   };
 
   const renderFormFields = () => {
+    const inputClass = "w-full p-3 text-white bg-white/10 border border-white/20 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent";
     if (role === 'Farmer') {
       return (
         <>
           <div className="space-y-4">
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Full Name</label>
-              <input name="fullName" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.full_name')}</label>
+              <input name="fullName" onChange={handleChange} className={inputClass} aria-label={t('profile.full_name')} required />
             </div>
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Village / Location</label>
-              <input name="location" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.location')}</label>
+              <input name="location" onChange={handleChange} className={inputClass} aria-label={t('profile.location')} required />
             </div>
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Type of Farming</label>
-              <input name="farmingType" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.farming_type')}</label>
+              <input name="farmingType" onChange={handleChange} className={inputClass} aria-label={t('profile.farming_type')} required />
             </div>
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Contact Number</label>
-              <input name="contact" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.contact')}</label>
+              <input name="contact" onChange={handleChange} className={inputClass} aria-label={t('profile.contact')} required />
             </div>
           </div>
         </>
@@ -88,24 +92,24 @@ const ProfileForm = ({ user, onProfileComplete }) => {
         <>
           <div className="space-y-4">
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Full Name</label>
-              <input name="fullName" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.full_name')}</label>
+              <input name="fullName" onChange={handleChange} className={inputClass} aria-label={t('profile.full_name')} required />
             </div>
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Skill Type</label>
-              <input name="skill" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.skill_type')}</label>
+              <input name="skill" onChange={handleChange} className={inputClass} aria-label={t('profile.skill_type')} required />
             </div>
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Experience (in years)</label>
-              <input name="experience" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.experience')}</label>
+              <input name="experience" onChange={handleChange} className={inputClass} aria-label={t('profile.experience')} required />
             </div>
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Daily Wage Expectation</label>
-              <input name="wage" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.wage_expectation')}</label>
+              <input name="wage" onChange={handleChange} className={inputClass} aria-label={t('profile.wage_expectation')} required />
             </div>
             <div>
-              <label className="block mb-1 text-sm font-medium text-gray-400">Contact Number</label>
-              <input name="contact" onChange={handleChange} className="w-full p-3 text-white bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent" />
+              <label className="block mb-1 text-sm font-medium text-gray-300">{t('profile.contact')}</label>
+              <input name="contact" onChange={handleChange} className={inputClass} aria-label={t('profile.contact')} required />
             </div>
           </div>
         </>
@@ -115,27 +119,22 @@ const ProfileForm = ({ user, onProfileComplete }) => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="flex items-center justify-center min-h-screen bg-gray-900 text-white"
-    >
-      <div className="w-full max-w-lg p-8 space-y-6 bg-gray-800 rounded-lg shadow-lg">
-        <h1 className="text-3xl font-bold text-center">Complete Your Profile</h1>
+    <div className="flex items-center justify-center min-h-screen">
+      <Card className="w-full max-w-lg">
+        <h1 className="text-3xl font-bold text-center text-white">{t('profile.title')}</h1>
         <form onSubmit={handleSubmit} className="space-y-6">
           {renderFormFields()}
-          <button
+          <Button
             type="submit"
             disabled={loading}
-            className="w-full py-3 font-bold text-gray-900 bg-green-400 rounded-lg hover:bg-green-500 disabled:opacity-50"
+            className="w-full disabled:opacity-50"
           >
-            {loading ? 'Saving...' : 'Save Profile'}
-          </button>
+            {loading ? t('profile.saving_button') : t('profile.save_button')}
+          </Button>
           {error && <p className="text-sm text-center text-red-400">{error}</p>}
         </form>
-      </div>
-    </motion.div>
+      </Card>
+    </div>
   );
 };
 
