@@ -66,3 +66,6 @@ When deploying to a hosting provider like Netlify or Vercel, you will need to ad
 3. Add the following two variables:
    - `VITE_SUPABASE_URL`: Your Supabase project URL.
    - `VITE_SUPABASE_ANON_KEY`: Your Supabase `anon` public key.
+
+# Labour-hiring-platform
+Labour hiring platform for Indian farmers
